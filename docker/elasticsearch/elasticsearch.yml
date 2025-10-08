@@ -1,0 +1,5 @@
+cluster.name: es-local
+node.name: es01
+network.host: 0.0.0.0
+http.max_content_length: 200mb
+# xpack.security.enabled: false  # docker-compose 환경변수에서 이미 지정

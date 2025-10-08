@@ -1,0 +1,4 @@
+server.name: kibana
+server.host: "0.0.0.0"
+elasticsearch.hosts: ["http://es01:9200"]
+# 개발 환경에서는 보통 추가 설정이 필요 없음
