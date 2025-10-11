@@ -43,7 +43,7 @@ settings = {
                         "건강기능식품, 영양제, 보충제",
                         "녹즙, 착즙",
                         "단백질바, 프로틴바",
-                        "귀리쿠키, 오트밀쿠키, 오트쿠키"
+                        "귀리, 오트밀, 오트"
                     ]
                 }
             },
@@ -101,6 +101,11 @@ settings = {
             # 카테고리, URL은 정확한 일치 검색만 필요하므로 keyword 타입 사용
             "category": {"type": "keyword"},
             "url": {"type": "keyword"},
+            "desc": {   
+                    "type": "text",
+                    "analyzer": "ko_index_analyzer",
+                    "search_analyzer": "ko_search_analyzer"
+                    },
             # 날짜 필드 (ISO 형식 또는 epoch millis 지원)
             "published_at": {
                 "type": "date",

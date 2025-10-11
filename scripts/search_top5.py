@@ -12,8 +12,9 @@ def search_top5(query: str, category: str = None):
     must = [{
         "multi_match": {
             "query": query,
-            "fields": ["title^3", "body"],
-            "fuzziness": "AUTO"  # 한국어 오탈자 일부 보완
+            # ✅ 기존: ["title^3", "body"] → desc 필드 추가 + 가중치 재조정
+            "fields": ["title^3", "desc", "body"],
+            "fuzziness": "AUTO"
         }
     }]
     if category:
@@ -24,18 +25,27 @@ def search_top5(query: str, category: str = None):
         size=5,
         explain=True,
         query={"bool": {"must": must}},
-        highlight={"fields": {"body": {}}}
+        # 기존: highlight={"fields": {"body": {}}}
+        # → title/desc/body 모두 하이라이트 되도록 확장
+        highlight={"fields": {"title": {}, "desc": {}, "body": {}}}
+        #  (선택) 필요 시 _source 필터링 가능: _source=["title","url","category"]
     )
+
     results = []
     for h in resp["hits"]["hits"]:
+        hl = h.get("highlight", {})
+        #  기존: body만 사용 → desc, body, title 순으로 fallback
+        snippet = next(iter(hl.get("desc", hl.get("body", hl.get("title", [])))), "")
         results.append({
             "score": h["_score"],
             "title": h["_source"].get("title"),
             "url": h["_source"].get("url"),
             "category": h["_source"].get("category"),
-            "snippet": " ... ".join(h.get("highlight", {}).get("body", [])[:1])
+            #  기존: body 하이라이트만 출력 → snippet 로직 통합
+            "snippet": " ... ".join(snippet[:1]) if isinstance(snippet, list) else snippet
         })
     return results
+
 
 
 def main():

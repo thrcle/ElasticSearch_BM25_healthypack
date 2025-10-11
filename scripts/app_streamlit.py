@@ -22,7 +22,8 @@ from collections import Counter, defaultdict
 # -------------------------------------------------------------
 # 설정
 # -------------------------------------------------------------
-JSONL_PATH = os.getenv("JSONL_PATH", "data/docs_jsonl/products_v3.1.jsonl")
+# JSONL_PATH = os.getenv("JSONL_PATH", "data/docs_jsonl/products_v3.1.jsonl")
+JSONL_PATH = os.getenv("JSONL_PATH", "data/docs_jsonl/products_v3.1_desc.jsonl")
 APP_TITLE = "🌱 건강을 고르다, 맛을 담다."
 PAGE_SIZE_DEFAULT = 24
 

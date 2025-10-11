@@ -13,7 +13,8 @@ logging.basicConfig(level=logging.INFO)
 # 환경변수에서 설정값을 불러오거나 기본값 사용
 ES_HOST = os.getenv("ES_HOST", "http://localhost:9200")   # Elasticsearch 서버 주소
 INDEX = os.getenv("INDEX_NAME", "product_docs")            # 색인 이름 (index name)
-JSONL_PATH = os.getenv("JSONL_PATH", "data/docs_jsonl/products_v3.1.jsonl")  # 입력 데이터 경로 (.jsonl 파일)
+# JSONL_PATH = os.getenv("JSONL_PATH", "data/docs_jsonl/products_v3.1.jsonl")  # 입력 데이터 경로 (.jsonl 파일)
+JSONL_PATH = os.getenv("JSONL_PATH", "data/docs_jsonl/products_v3.1_desc.jsonl")  # 입력 데이터 경로 (.jsonl 파일)
 
 # Elasticsearch 클라이언트 인스턴스 생성
 # request_timeout=60 : 요청이 오래 걸릴 경우 60초까지 대기
